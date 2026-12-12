@@ -245,22 +245,21 @@
         <div class="project__split">
           <div class="project__body">
             <p>
-              Projects 01–03 joined into one pipeline: the U-Net draws the tumor mask, radiomics features are
-              computed from it, and the features go into the grade and survival models. The U-Net was retrained
-              in 3 folds so every patient's mask comes from a model that never saw them.
+              I built a pipeline from U-Net segmentation to radiomics-based grade and survival prediction.
+              In the nested patient-level evaluation, each test fold was left out of every segmentation fit
+              used to generate that fold's training and test features.
             </p>
             <p>
-              The U-Net segments the whole tumor well (median Dice 0.91) but marks a small enhancing region in
-              26 of the 27 low-grade tumors that have none. A grade model trained on U-Net masks still reaches
-              AUC 0.92 (0.95 with expert masks); one trained on expert masks and applied to U-Net masks drops to
-              0.85. For survival, tumor shape adds little to age with either mask type.
+              Grade AUC was 0.886 with U-Net masks for training and testing, 0.846 with expert masks for training
+              and U-Net masks for testing, and 0.951 with expert masks at both stages. For survival, shape features
+              from U-Net masks yielded a C-index of 0.629, compared with 0.619 for age and extent of resection alone.
             </p>
             <p class="project__links"><a href="https://github.com/aliebrahiminiya01/glioma-pipeline">Code and notebooks</a></p>
           </div>
           <figure class="figure">
-            <img src="assets/img/pipeline.webp" width="563" height="571" loading="lazy"
-                 alt="ROC curves for grade prediction: expert masks AUC 0.95, U-Net masks AUC 0.92, model trained on expert masks applied to U-Net masks AUC 0.85">
-            <figcaption><span>Fig. 4</span> Grade prediction, out-of-fold over 369 patients, for three combinations of training and test masks.</figcaption>
+            <img src="assets/img/pipeline.webp" width="800" height="720" loading="lazy"
+                 alt="Grade ROC curves. U-Net training and test masks AUC 0.886, expert training and U-Net test masks AUC 0.846, expert training and test masks AUC 0.951.">
+            <figcaption><span>Fig. 4</span> Grade prediction on 369 patients for three training and test mask combinations in nested cross-validation.</figcaption>
           </figure>
         </div>
       </article>
