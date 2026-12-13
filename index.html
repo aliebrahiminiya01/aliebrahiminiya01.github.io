@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -58,6 +58,11 @@
     <section class="intro" aria-labelledby="intro-title">
       <p class="meta">Marand, Iran</p>
       <h1 id="intro-title">I'm Ali, a computer engineering student at Urmia University. I work on machine learning and medical imaging.</h1>
+      <p class="intro__text">
+        My recent work looks at how <a href="#pipeline">tumor masks</a> affect glioma grading,
+        whether <a href="#lumiere">changes between MRI scans</a> help predict progression,
+        and what happens to kidney segmentation when <a href="#kits23">CT slices are farther apart</a>.
+      </p>
     </section>
 
     <section id="experience" class="experience" aria-labelledby="experience-title">
@@ -69,16 +74,16 @@
           <p class="job__org">Daneshpajoohan Fanavar Kashef</p>
           <p>
             Real-time checking of bodybuilding poses and exercises from a camera, running inside a Unity
-            app. I worked on the pose detection and the logic behind it:
+            app. I built the pose detection and feedback logic.
           </p>
           <ul class="job__points">
             <li>Real-time body pose estimation with MediaPipe Pose Landmarker (33 landmarks, 3D world coordinates).</li>
             <li>Joint angles measured from the landmarks and compared with target angles and tolerances, so each joint is shown green, yellow or red.</li>
             <li>One-Euro filtering of the landmarks and a 3-frame status debounce, to remove jitter and flicker at the thresholds.</li>
             <li>Hold timing for poses and phase-based rep counting for exercises, with bad-form reps counted separately.</li>
-            <li>Pose capture: a user's current position becomes the target angles for a new pose.</li>
+            <li>With pose capture, users can save their current joint angles as targets for a new pose.</li>
           </ul>
-          <p class="job__note">Company project; the code is private.</p>
+          <p class="job__note">The company keeps the code private.</p>
         </div>
       </article>
 
@@ -88,9 +93,9 @@
           <h3>Systematic review, first author</h3>
           <p class="job__org">Supervised by Dr. Mahsa Asadi Anar, MD</p>
           <p>
-            Spatiotemporal and longitudinal AI models in glioma: recurrence, treatment response and disease
-            evolution. I wrote the protocol and preregistered it, wrote the search syntax, did the quality
-            assessment and wrote the part of the discussion on that assessment. The manuscript is in preparation.
+            Our team is reviewing how AI models use serial glioma scans to predict recurrence, treatment response
+            and disease progression. I wrote and preregistered the protocol, ran the database search,
+            assessed study quality and wrote the discussion of that assessment. The manuscript is in preparation.
           </p>
           <p class="job__note"><a href="https://doi.org/10.17605/OSF.IO/342QT">OSF preregistration</a></p>
         </div>
@@ -101,7 +106,7 @@
         <div>
           <h3>Python Instructor</h3>
           <p class="job__org">Islamic Azad University, Marand</p>
-          <p>A 15-hour introductory Python course, in person and online.</p>
+          <p>I taught a 15-hour introductory Python course in person and online.</p>
         </div>
       </article>
 
@@ -111,10 +116,9 @@
           <h3>Team lead, funded project proposal</h3>
           <p class="job__org">Urmia University Science and Technology Campus</p>
           <p>
-            A question-answering system for laboratory videos that combines video understanding, speech
-            recognition, OCR and retrieval-augmented generation. I led a team of five and wrote the proposal,
-            which was accepted after an interview with a panel of judges and funded by the campus leadership.
-            The project stopped before development when the funding was withdrawn because of the war.
+            I led a team of five and wrote a proposal for a system to answer questions about laboratory videos
+            using video analysis, speech recognition, OCR and retrieval-augmented generation. The panel
+            approved our proposal. The campus withdrew funding before development began.
           </p>
         </div>
       </article>
@@ -123,9 +127,103 @@
     <section id="work" aria-labelledby="work-title">
       <h2 class="section-label" id="work-title">Selected work</h2>
 
-      <article class="project project--lead">
+      <article id="pipeline" class="project">
         <header class="project__head">
           <span class="project__no">01</span>
+          <div>
+            <h3>Automatic vs. expert masks for radiomics</h3>
+            <p class="project__stack">PyTorch · MONAI · PyRadiomics · lifelines · BraTS 2020 · 369 patients</p>
+          </div>
+        </header>
+        <div class="project__split">
+          <div class="project__body">
+            <p>
+              I tested how replacing expert tumor outlines with U-Net masks affects predictions of glioma grade
+              and survival. In nested cross-validation, I excluded each test fold from every step of training,
+              including the U-Net models that produced masks for that fold.
+            </p>
+            <p>
+              With automatic masks at test time, grade AUC reached 0.886 with automatic training masks
+              and 0.846 with expert training masks. Expert masks at both stages gave 0.951.
+            </p>
+            <p>
+              Among the 236 patients with survival data, adding shape features from automatic masks to age
+              and extent of resection changed the C-index from 0.619 to 0.629. The confidence intervals overlapped.
+            </p>
+            <p class="project__links"><a href="https://github.com/aliebrahiminiya01/glioma-pipeline">Code and notebooks</a></p>
+          </div>
+          <figure class="figure">
+            <img src="assets/img/pipeline.webp" width="800" height="720"
+                 alt="Grade ROC curves. U-Net training and test masks AUC 0.886, expert training and U-Net test masks AUC 0.846, expert training and test masks AUC 0.951.">
+            <figcaption><span>Fig. 1</span> Grade prediction on 369 patients for three training and test mask combinations in nested cross-validation.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="lumiere" class="project project--lead">
+        <header class="project__head">
+          <span class="project__no">02</span>
+          <div>
+            <h3>Can a change in tumor volume predict progression at the next MRI?</h3>
+            <p class="project__stack">LUMIERE · scikit-learn · 76 patients · 339 visit windows</p>
+          </div>
+        </header>
+        <div class="project__body">
+          <p>
+            I used automated volume measurements from two consecutive MRI scans to predict whether experts
+            would rate glioblastoma as progressing at the next visit under the RANO criteria. One logistic
+            regression used the latest enhancing tumor volume. The other also used the change since the
+            preceding scan. Both models used the same five folds, with all visits from each patient in one fold.
+          </p>
+          <p>
+            Adding the change in volume moved ROC AUC from 0.6729 to 0.6745. The 95% patient bootstrap
+            interval for the difference ranged from −0.0119 to +0.0146. I found no clear gain in average
+            precision or Brier score either.
+          </p>
+          <p class="project__links"><a href="https://github.com/aliebrahiminiya01/lumiere-next-visit-progression">Notebook and results</a></p>
+        </div>
+        <figure class="figure figure--wide">
+          <a href="assets/img/lumiere.png">
+            <img src="assets/img/lumiere.png" width="1890" height="612" loading="lazy"
+                 alt="Differences in average precision, ROC AUC and Brier score. All six intervals cross zero. Open full-size chart.">
+          </a>
+          <figcaption><span>Fig. 2</span> Each point shows the change after adding the previous scan. The intervals widen when the analysis is restricted to first recorded progression in 37 patients.</figcaption>
+        </figure>
+      </article>
+
+      <article id="kits23" class="project project--lead">
+        <header class="project__head">
+          <span class="project__no">03</span>
+          <div>
+            <h3>How CT slice spacing affects kidney segmentation</h3>
+            <p class="project__stack">KiTS23 · TotalSegmentator · 18 scans + 2 pilot cases · Apple M2 CPU</p>
+          </div>
+        </header>
+        <div class="project__body">
+          <p>
+            I averaged adjacent slices to double their spacing, ran the same model on both versions of
+            each CT and scored both predictions on the original grid. The KiTS23 reference includes kidney,
+            cyst and tumor tissue. I combined the model’s kidney and cyst masks for the comparison.
+          </p>
+          <p>
+            Across the 18 non-pilot scans, mean 3D Dice fell from 0.8547 to 0.8443. The model ran
+            2.10 seconds faster per scan on average. Mean absolute volume error rose by 0.44 mL,
+            with a 95% bootstrap interval for the change of −3.85 to +5.38 mL.
+          </p>
+          <p class="project__links"><a href="https://github.com/aliebrahiminiya01/kits23-ct-spacing">Notebook and results</a></p>
+        </div>
+        <figure class="figure figure--wide">
+          <a href="assets/img/kits23.png">
+            <img src="assets/img/kits23.png" width="1872" height="540" loading="lazy"
+                 alt="Paired changes after doubling CT slice spacing. Dice fell in 15 of the 18 main cases. Open full-size chart.">
+          </a>
+          <figcaption><span>Fig. 3</span> Each dot represents one scan. The diamonds and 95% intervals summarize the 18 main cases. The two pilot cases appear separately in brown.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project project--lead">
+        <header class="project__head">
+          <span class="project__no">04</span>
           <div>
             <h3>Brain tumor segmentation in MRI</h3>
             <p class="project__stack">PyTorch · MONAI · 2D U-Net · 484 patients</p>
@@ -133,9 +231,9 @@
         </header>
 
         <figure class="figure figure--wide">
-          <img src="assets/img/brain.webp" width="1200" height="780"
-               alt="Two MRI slices, each shown three ways: the FLAIR scan, the expert annotation and the model's prediction of edema, tumor core and enhancing tumor">
-          <figcaption><span>Fig. 1</span> FLAIR input, expert annotation and model output on held-out patients. Blue: edema, green: non-enhancing tumor, red: enhancing tumor.</figcaption>
+          <img src="assets/img/brain.webp" width="1200" height="780" loading="lazy"
+               alt="Two MRI slices, each shown three ways: the FLAIR scan, the expert annotation and the model's prediction of edema, non-enhancing tumor and enhancing tumor">
+          <figcaption><span>Fig. 4</span> FLAIR input, expert annotation and model output on held-out patients. Blue: edema, green: non-enhancing tumor, red: enhancing tumor.</figcaption>
         </figure>
 
         <div class="project__body">
@@ -157,8 +255,8 @@
           </table>
 
           <p>
-            Failure analysis: the three worst test slices all come from one patient, where the tumor is barely
-            visible in any of the four MRI sequences and the scan has a strong intensity bias.
+            The three test slices with the lowest Dice scores came from one patient. The tumor was barely
+            visible across all four MRI sequences, and image intensity varied strongly across the scan.
           </p>
           <p class="project__links"><a href="https://github.com/aliebrahiminiya01/brain-tumor-segmentation-unet">Code and full write-up</a></p>
         </div>
@@ -166,7 +264,7 @@
 
       <article class="project">
         <header class="project__head">
-          <span class="project__no">02</span>
+          <span class="project__no">05</span>
           <div>
             <h3>Glioma grade prediction with radiomics</h3>
             <p class="project__stack">PyRadiomics · scikit-learn · BraTS 2020 · 369 patients</p>
@@ -189,8 +287,8 @@
                 <tr><th scope="col">Features</th><th scope="col">Grade, CV</th><th scope="col">Grade, exploratory subset</th><th scope="col">Data source</th></tr>
               </thead>
               <tbody>
-                <tr class="results__key"><th scope="row">Shape</th><td>0.95</td><td>0.93</td><td>0.91</td></tr>
-                <tr><th scope="row">Texture</th><td>0.92</td><td>0.88</td><td>0.99</td></tr>
+                <tr class="results__key"><th scope="row">Shape and volume</th><td>0.95</td><td>0.93</td><td>0.91</td></tr>
+                <tr><th scope="row">Intensity and texture</th><td>0.92</td><td>0.88</td><td>0.99</td></tr>
               </tbody>
             </table>
             <p class="project__links"><a href="https://github.com/aliebrahiminiya01/glioma-grade-radiomics">Code and notebook</a></p>
@@ -198,14 +296,14 @@
           <figure class="figure">
             <img src="assets/img/radiomics.webp" width="979" height="451" loading="lazy"
                  alt="Bar chart comparing four radiomics feature sets on grade prediction in cross-validation, on a mixed-source test and on recognizing the data source">
-            <figcaption><span>Fig. 2</span> Grade AUC in cross-validation and on the mixed-source test, and how well each feature set recognizes the data source.</figcaption>
+            <figcaption><span>Fig. 5</span> Grade AUC in cross-validation and on the mixed-source test, and how well each feature set recognizes the data source.</figcaption>
           </figure>
         </div>
       </article>
 
       <article class="project">
         <header class="project__head">
-          <span class="project__no">03</span>
+          <span class="project__no">06</span>
           <div>
             <h3>Survival analysis of diffuse glioma</h3>
             <p class="project__stack">lifelines · scikit-survival · TCGA LGG + GBM · 1,040 patients</p>
@@ -215,7 +313,7 @@
           <figure class="figure">
             <img src="assets/img/survival.webp" width="900" height="579" loading="lazy"
                  alt="Kaplan-Meier curves: IDH-wildtype patients have much shorter survival than IDH-mutant patients">
-            <figcaption><span>Fig. 3</span> Overall survival by molecular subtype (Kaplan–Meier, 95% bands).</figcaption>
+            <figcaption><span>Fig. 6</span> Overall survival by molecular subtype (Kaplan–Meier, 95% bands).</figcaption>
           </figure>
           <div class="project__body">
             <p>
@@ -234,37 +332,7 @@
 
       <article class="project">
         <header class="project__head">
-          <span class="project__no">04</span>
-          <div>
-            <h3>Automatic vs. expert masks for radiomics</h3>
-            <p class="project__stack">PyTorch · MONAI · PyRadiomics · lifelines · BraTS 2020 · 369 patients</p>
-          </div>
-        </header>
-        <div class="project__split">
-          <div class="project__body">
-            <p>
-              I built a pipeline from U-Net segmentation to radiomics-based grade and survival prediction.
-              In the nested patient-level evaluation, each test fold was left out of every segmentation fit
-              used to generate that fold's training and test features.
-            </p>
-            <p>
-              Grade AUC was 0.886 with U-Net masks for training and testing, 0.846 with expert masks for training
-              and U-Net masks for testing, and 0.951 with expert masks at both stages. For survival, shape features
-              from U-Net masks yielded a C-index of 0.629, compared with 0.619 for age and extent of resection alone.
-            </p>
-            <p class="project__links"><a href="https://github.com/aliebrahiminiya01/glioma-pipeline">Code and notebooks</a></p>
-          </div>
-          <figure class="figure">
-            <img src="assets/img/pipeline.webp" width="800" height="720" loading="lazy"
-                 alt="Grade ROC curves. U-Net training and test masks AUC 0.886, expert training and U-Net test masks AUC 0.846, expert training and test masks AUC 0.951.">
-            <figcaption><span>Fig. 4</span> Grade prediction on 369 patients for three training and test mask combinations in nested cross-validation.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <header class="project__head">
-          <span class="project__no">05</span>
+          <span class="project__no">07</span>
           <div>
             <h3>Predicting meal no-shows at a university restaurant</h3>
             <p class="project__stack">scikit-learn · pandas · 52,333 reservations</p>
@@ -274,7 +342,7 @@
           <figure class="figure">
             <img src="assets/img/restaurant.webp" width="1874" height="830" loading="lazy"
                  alt="No-show precision-recall curve and final test confusion matrix at the threshold selected on validation">
-            <figcaption><span>Fig. 5</span> Held-out precision and recall, May 27 to June 20, 2025.</figcaption>
+            <figcaption><span>Fig. 7</span> Held-out precision and recall, May 27 to June 20, 2025.</figcaption>
           </figure>
           <div class="project__body">
             <p>
@@ -293,7 +361,7 @@
 
       <article class="project">
         <header class="project__head">
-          <span class="project__no">06</span>
+          <span class="project__no">08</span>
           <div>
             <h3>Hotel booking analysis</h3>
             <p class="project__stack">pandas · Matplotlib · 119,390 bookings</p>
@@ -314,14 +382,14 @@
           <figure class="figure">
             <img src="assets/img/hotel.webp" width="890" height="490" loading="lazy"
                  alt="Bar chart: cancellation rate rises from 8 percent for bookings made within a week to about 40 percent for bookings made more than six months ahead">
-            <figcaption><span>Fig. 6</span> Cancellation rate by lead time — the further ahead, the less likely the guest shows up.</figcaption>
+            <figcaption><span>Fig. 8</span> Cancellation rate by lead time — the further ahead, the less likely the guest shows up.</figcaption>
           </figure>
         </div>
       </article>
 
       <article class="project">
         <header class="project__head">
-          <span class="project__no">07</span>
+          <span class="project__no">09</span>
           <div>
             <h3>Loan approval prediction</h3>
             <p class="project__stack">scikit-learn · Tkinter · logistic regression + random forest</p>
@@ -331,7 +399,7 @@
           <figure class="figure">
             <img src="assets/img/loan.webp" width="904" height="390" loading="lazy"
                  alt="Confusion matrices of the logistic regression and random forest models on the test set">
-            <figcaption><span>Fig. 7</span> Test-set confusion matrices of the two models.</figcaption>
+            <figcaption><span>Fig. 9</span> Test-set confusion matrices of the two models.</figcaption>
           </figure>
           <div class="project__body">
             <p>
@@ -361,7 +429,7 @@
           <dt>Awards</dt>
           <dd>ICPC Asia Tehran Regional 2025 (online), Honorable Mention</dd>
           <dt>Deep learning</dt>
-          <dd>PyTorch, MONAI, CNNs / U-Net, medical image segmentation</dd>
+          <dd>PyTorch, MONAI, U-Net, TotalSegmentator, MRI and CT segmentation</dd>
           <dt>Machine learning</dt>
           <dd>scikit-learn, PyRadiomics, model evaluation, cross-validation, feature selection</dd>
           <dt>Data analysis</dt>
