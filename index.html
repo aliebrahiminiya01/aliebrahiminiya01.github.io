@@ -140,14 +140,13 @@
 
         <div class="project__body">
           <p>
-            A U-Net that labels every pixel of a brain MRI as edema, non-enhancing tumor or enhancing tumor,
-            trained on the Medical Segmentation Decathlon brain tumor set. I split the data by patient rather
-            than by slice — otherwise neighboring slices of the same person leak into the test set and the scores
-            look better than they are.
+            I trained a 2D U-Net to label edema, non-enhancing tumor and enhancing tumor on axial MRI slices.
+            The 484-patient Medical Segmentation Decathlon dataset was split by patient into 338 training,
+            72 validation and 74 test cases.
           </p>
 
           <table class="results">
-            <caption><span>Table 1</span> Dice score on the validation set and on 74 unseen test patients.</caption>
+            <caption><span>Table 1</span> Pooled 2D Dice on selected validation and test slices.</caption>
             <thead>
               <tr><th scope="col">Split</th><th scope="col">Whole tumor</th><th scope="col">Tumor core</th><th scope="col">Enhancing</th></tr>
             </thead>
@@ -176,19 +175,18 @@
         <div class="project__split">
           <div class="project__body">
             <p>
-              Low- vs high-grade glioma from 637 radiomics features computed inside the tumor masks. In
-              cross-validation every feature set reaches ROC AUC around 0.95 — but in BraTS 2020 the contributing
-              institution almost determines the grade.
+              I compared radiomics feature sets for classifying low- and high-grade glioma. In BraTS 2020,
+              grade and the contributing data source are strongly associated.
             </p>
             <p>
-              Texture features identify the institution's scanner with AUC 0.99 among high-grade patients alone.
-              On the 39 patients whose source contains both grades, texture models drop to 0.88, while a LASSO model
-              on tumor shape holds at 0.93.
+              Intensity and texture features distinguished CBICA from TCIA among high-grade patients with AUC 0.99.
+              In an exploratory 39-patient comparison on sources with both grades, AUC was 0.93 for shape and volume
+              and 0.88 for intensity and texture.
             </p>
             <table class="results">
               <caption><span>Table 2</span> ROC AUC of LASSO logistic regression by feature set.</caption>
               <thead>
-                <tr><th scope="col">Features</th><th scope="col">Grade, CV</th><th scope="col">Grade, mixed source</th><th scope="col">Scanner</th></tr>
+                <tr><th scope="col">Features</th><th scope="col">Grade, CV</th><th scope="col">Grade, exploratory subset</th><th scope="col">Data source</th></tr>
               </thead>
               <tbody>
                 <tr class="results__key"><th scope="row">Shape</th><td>0.95</td><td>0.93</td><td>0.91</td></tr>
@@ -274,19 +272,19 @@
         </header>
         <div class="project__split project__split--flip">
           <figure class="figure">
-            <img src="assets/img/restaurant.webp" width="790" height="590" loading="lazy"
-                 alt="Horizontal bar chart of logistic regression coefficients; past pickup rate and lunch push towards pickup, holidays and breakfast towards no-show">
-            <figcaption><span>Fig. 5</span> What pushes a reservation towards a no-show (red) or a pickup (green).</figcaption>
+            <img src="assets/img/restaurant.webp" width="1874" height="830" loading="lazy"
+                 alt="No-show precision-recall curve and final test confusion matrix at the threshold selected on validation">
+            <figcaption><span>Fig. 5</span> Held-out precision and recall, May 27 to June 20, 2025.</figcaption>
           </figure>
           <div class="project__body">
             <p>
-              About one in seven reserved meals is never picked up. A first model reached 85% accuracy — the same
-              as always predicting “picked up” — and caught 51 of 1,563 no-shows.
+              About one in seven reserved meals goes uncollected. I built a model that uses meal and calendar
+              features and pickup history from earlier days. A separate validation period selected the model and
+              threshold before the final test period.
             </p>
             <p>
-              Adding each student's past pickup rate (computed only from earlier days) and testing on the last
-              weeks of the semester instead of a random split raised ROC AUC from 0.55 to 0.66. On holidays more
-              than half of reserved meals are not collected.
+              On 10,471 held-out reservations, the model reached ROC AUC 0.633 and average precision 0.266
+              for no-shows. At the selected threshold, it flagged 20.4% of reservations and caught 39.7% of no-shows.
             </p>
             <p class="project__links"><a href="https://github.com/aliebrahiminiya01/uni_restaurant_project_demo">Code and notebook</a></p>
           </div>
@@ -304,9 +302,9 @@
         <div class="project__split">
           <div class="project__body">
             <p>
-              Two years of bookings from a city hotel and a resort in Portugal. Cleaning: about 32,000 duplicate
-              rows removed, an invalid €5,400 room rate dropped, and revenue computed as nightly rate × nights for
-              non-cancelled stays.
+              I compared bookings from a city hotel and a resort in Portugal. Removing 31,994 identical rows
+              changed the overall cancellation rate from 37.04% to 27.49%. The chart uses the cleaned table.
+              Estimated room revenue uses the nightly rate and length of completed stays.
             </p>
             <p>
               Bookings made within a week are cancelled 8% of the time; bookings made months ahead, around 40%.
@@ -337,9 +335,9 @@
           </figure>
           <div class="project__body">
             <p>
-              Desktop app that predicts loan approval with two models. If they disagree, the application is sent
-              for manual review. On the test set the models approve almost all good applicants and about 40% of
-              the risky ones.
+              A desktop app with logistic regression and random forest that sends disagreements to manual review.
+              Of 123 held-out examples, the models agreed on 122 and sent one for review. Of the 100 automatic
+              approvals, 16 had a historical rejection label.
             </p>
             <p class="project__links"><a href="https://github.com/aliebrahiminiya01/Loan_Qualification">Code</a></p>
           </div>
