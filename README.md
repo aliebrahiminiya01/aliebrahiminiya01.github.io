@@ -6,6 +6,12 @@ A single static page: plain HTML and CSS, no JavaScript and no build step. Proje
 paper, with numbered figures, captions and a results table. It follows the system light/dark setting and
 uses Newsreader, Geist and Geist Mono from Google Fonts.
 
+## Research in progress
+
+[Tumor core volume error across MRI datasets](https://aliebrahiminiya01.github.io/#glioma-volume-qc)
+compares 2D U-Net and 3D SegResNet on BraTS-Africa and OpenNeuro. The study summary
+is in the `glioma-volume-qc` section of `index.html`.
+
 ## Run locally
 
 ```bash

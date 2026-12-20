@@ -59,7 +59,7 @@
       <p class="meta">Marand, Iran</p>
       <h1 id="intro-title">I'm Ali, a computer engineering student at Urmia University. I work on machine learning and medical imaging.</h1>
       <p class="intro__text">
-        My recent work looks at how <a href="#pipeline">tumor masks</a> affect glioma grading,
+        I study how accurately models estimate <a href="#glioma-volume-qc">tumor core volume</a>, how <a href="#pipeline">tumor masks</a> affect glioma grading,
         whether <a href="#lumiere">changes between MRI scans</a> help predict progression,
         and what happens to kidney segmentation when <a href="#kits23">CT slices are farther apart</a>.
       </p>
@@ -126,6 +126,24 @@
 
     <section id="work" aria-labelledby="work-title">
       <h2 class="section-label" id="work-title">Selected work</h2>
+
+      <article id="glioma-volume-qc" class="job project">
+        <p class="job__when">Dec 2026 · In progress</p>
+        <div>
+          <h3>Tumor core volume error across MRI datasets</h3>
+          <p class="job__org">BraTS-Africa · OpenNeuro ds007045</p>
+          <p>
+            I compared 2D U-Net and 3D SegResNet on 95 annotations from 94 BraTS-Africa scans
+            and 356 OpenNeuro scans. I also simulated what happens when reviewers start with
+            the largest predicted tumor cores and can check only a fraction of the scans.
+          </p>
+          <p>
+            Before review, U-Net had lower mean absolute volume error on both datasets.
+            On BraTS-Africa, the error was 18.4 mL for U-Net and 42.2 mL for SegResNet.
+            On OpenNeuro, it was 7.6 mL and 13.4 mL, respectively.
+          </p>
+        </div>
+      </article>
 
       <article id="pipeline" class="project">
         <header class="project__head">
